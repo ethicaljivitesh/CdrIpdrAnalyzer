@@ -1,13 +1,13 @@
-name: Build APK
+name: Build Release APK
 
 on:
   push:
     branches: [ main, master ]
   pull_request:
-  workflow_dispatch:        # lets you press "Run workflow" manually in the Actions tab
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,13 +26,53 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+      # Signing: use your own key if the 4 repository secrets exist, otherwise create a throw-away key.
+      #   Secrets (Settings > Secrets and variables > Actions):
+      #   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEYPASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -e
+          KS_FILE="$RUNNER_TEMP/release.jks"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KS_ALIAS" ] && [ -n "$KS_KEYPASS" ]; then
+            echo "Using signing key from repository secrets"
+            echo "$KS_B64" | base64 -d > "$KS_FILE"
+            PASS="$KS_PASS"; ALIAS="$KS_ALIAS"; KEYPASS="$KS_KEYPASS"
+          else
+            echo "No signing secrets found - generating a throw-away key (see README: updates need the same key)"
+            PASS="$(openssl rand -hex 16)"; ALIAS="cdranalyzer"; KEYPASS="$PASS"
+            keytool -genkeypair -keystore "$KS_FILE" -storetype PKCS12 -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" -dname "CN=CDR Analyzer, O=Investigation Tools, C=IN"
+          fi
+          echo "::add-mask::$PASS"
+          echo "::add-mask::$KEYPASS"
+          {
+            echo "KEYSTORE_PATH=$KS_FILE"
+            echo "KEYSTORE_PASSWORD=$PASS"
+            echo "KEY_ALIAS=$ALIAS"
+            echo "KEY_PASSWORD=$KEYPASS"
+          } >> "$GITHUB_ENV"
 
-      - name: Upload APK
+      - name: Build signed release APK
+        run: gradle assembleRelease --stacktrace
+
+      - name: Verify APK signature
+        run: |
+          APK="$(ls app/build/outputs/apk/release/*.apk | head -1)"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          echo "Checking $APK"
+          "$APKSIGNER" verify --verbose "$APK"
+          mv "$APK" app/build/outputs/apk/release/CdrIpdrAnalyzer-release.apk
+
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: CdrIpdrAnalyzer-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: CdrIpdrAnalyzer-release-apk
+          path: app/build/outputs/apk/release/CdrIpdrAnalyzer-release.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
