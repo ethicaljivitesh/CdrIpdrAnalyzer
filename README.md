@@ -50,3 +50,18 @@ tools/CoreTest.java          desktop test of the engine:
 * On CGNAT networks one public IP serves many users: identify a user only by public IP + source port + exact time.
 * Whole files are loaded into memory; very large files (millions of rows) may need splitting on low-RAM phones.
 * Treat exported reports as case evidence: store them per your department's SOP and data-protection rules.
+
+## Build a signed release APK on GitHub
+1. Upload this project to a GitHub repository (the file `.github/workflows/build-apk.yml` must be included).
+2. Push to `main`/`master`, or open **Actions > Build Release APK > Run workflow**.
+3. When it finishes, download **CdrIpdrAnalyzer-release-apk** from the run's Artifacts, unzip it and install `CdrIpdrAnalyzer-release.apk`.
+
+**Signing key.** Without any setup the workflow creates a throw-away key, so the APK installs fine, but every build gets a
+*different* signature and a new build cannot update an older install (uninstall first). For a stable key, create one once:
+
+    keytool -genkeypair -keystore release.jks -storetype PKCS12 -alias myalias -keyalg RSA -keysize 2048 -validity 10000
+    base64 -w0 release.jks        # copy this output (on Windows: certutil -encode, or use any base64 tool)
+
+then add four repository secrets (Settings > Secrets and variables > Actions):
+`KEYSTORE_BASE64` (the base64 text), `KEYSTORE_PASSWORD`, `KEY_ALIAS` (myalias), `KEY_PASSWORD`.
+Keep `release.jks` and its passwords backed up safely and never commit them to the repository.
