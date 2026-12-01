@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">CDR / IPDR Analyzer</string>
+    <string name="btn_cdr">+ CDR</string>
+    <string name="btn_tower">+ Tower dump</string>
+    <string name="btn_ipdr">+ IPDR</string>
+    <string name="btn_clear">Clear all</string>
+    <string name="hint_filter">Target number / IP / domain (optional)</string>
+    <string name="btn_run">Run analysis</string>
+    <string name="btn_save">Save report</string>
+    <string name="status_none">No files loaded. Add a CDR, tower dump or IPDR CSV file.</string>
+    <string name="disclaimer">For authorised investigations only. Analysis is offline; data stays on this device.</string>
+
+    <string-array name="analyses">
+        <item>CDR: Summary</item>
+        <item>CDR: Top contacts</item>
+        <item>CDR: Hourly activity</item>
+        <item>CDR: IMEI / IMSI changes</item>
+        <item>CDR: Tower / location usage</item>
+        <item>CDR: Impossible travel</item>
+        <item>CDR: Night / international / short codes</item>
+        <item>CDR: Timeline</item>
+        <item>CDR: Compare first two CDR files</item>
+        <item>Tower dump: Summary</item>
+        <item>Tower dump: Numbers on 2+ towers</item>
+        <item>Tower dump: Common numbers across dumps</item>
+        <item>Tower dump: Frequent numbers</item>
+        <item>IPDR: Summary</item>
+        <item>IPDR: Top destinations / domains</item>
+        <item>IPDR: Session search</item>
+        <item>IPDR: Public IPs shared (CGNAT)</item>
+    </string-array>
+</resources>
