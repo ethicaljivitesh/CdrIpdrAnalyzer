@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0B2545</color>
+
+    <color name="primary">#0B2545</color>
+    <color name="primary_dark">#071A33</color>
+    <color name="accent">#00838F</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="surface">#F2F5F9</color>
+    <color name="card">#FFFFFF</color>
+    <color name="tile">#F7F9FC</color>
+    <color name="divider">#DCE3EC</color>
+    <color name="input_bg">#FFFFFF</color>
+    <color name="segment_bg">#E4EAF2</color>
+
+    <color name="text_primary">#18222E</color>
+    <color name="text_muted">#5F6B7A</color>
+    <color name="text_disabled">#9AA5B1</color>
+    <color name="output_bg">#F7F9FC</color>
+
+    <color name="badge_cdr">#1565C0</color>
+    <color name="badge_tower">#6A1B9A</color>
+    <color name="badge_ipdr">#00796B</color>
+    <color name="warning_text">#8A5A00</color>
+    <color name="warning_bg">#FFF4D6</color>
+</resources>

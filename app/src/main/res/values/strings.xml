@@ -1,32 +1,30 @@
 <resources>
     <string name="app_name">CDR / IPDR Analyzer</string>
-    <string name="btn_cdr">+ CDR</string>
-    <string name="btn_tower">+ Tower dump</string>
-    <string name="btn_ipdr">+ IPDR</string>
-    <string name="btn_clear">Clear all</string>
-    <string name="hint_filter">Target number / IP / domain (optional)</string>
-    <string name="btn_run">Run analysis</string>
-    <string name="btn_save">Save report</string>
-    <string name="status_none">No files loaded. Add a CDR, tower dump or IPDR CSV file.</string>
-    <string name="disclaimer">For authorised investigations only. Analysis is offline; data stays on this device.</string>
+    <string name="toolbar_subtitle">Offline · data never leaves this phone</string>
+    <string name="disclaimer">For authorised investigations only. Results are investigative leads: verify against the original records.</string>
 
-    <string-array name="analyses">
-        <item>CDR: Summary</item>
-        <item>CDR: Top contacts</item>
-        <item>CDR: Hourly activity</item>
-        <item>CDR: IMEI / IMSI changes</item>
-        <item>CDR: Tower / location usage</item>
-        <item>CDR: Impossible travel</item>
-        <item>CDR: Night / international / short codes</item>
-        <item>CDR: Timeline</item>
-        <item>CDR: Compare first two CDR files</item>
-        <item>Tower dump: Summary</item>
-        <item>Tower dump: Numbers on 2+ towers</item>
-        <item>Tower dump: Common numbers across dumps</item>
-        <item>Tower dump: Frequent numbers</item>
-        <item>IPDR: Summary</item>
-        <item>IPDR: Top destinations / domains</item>
-        <item>IPDR: Session search</item>
-        <item>IPDR: Public IPs shared (CGNAT)</item>
-    </string-array>
+    <string name="sec_data">1 · Add data</string>
+    <string name="sec_analysis">2 · Choose analysis</string>
+    <string name="sec_results">3 · Results</string>
+
+    <string name="tile_cdr">CDR</string>
+    <string name="tile_tower">Tower dump</string>
+    <string name="tile_ipdr">IPDR</string>
+    <string name="tile_add">+ Add CSV</string>
+    <string name="files_empty">No files yet. Tap a tile above to add CSV files, or try the built-in demo data.</string>
+    <string name="btn_sample">Try with sample data</string>
+
+    <string name="btn_run">Run analysis</string>
+    <string name="results_empty">Results will appear here.\nPick an analysis and tap “Run analysis”.</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_save">Save .txt</string>
+
+    <string name="menu_sample">Load sample data</string>
+    <string name="menu_help">Help &amp; CSV format</string>
+    <string name="menu_clear">Clear all data</string>
+
+    <string name="help_title">How to use</string>
+    <string name="help_text">1. ADD DATA\nTap a tile (CDR, Tower dump or IPDR) and pick one or more CSV files. Excel files must first be saved as CSV.\n\n2. CHOOSE ANALYSIS\nPick the data type, then an analysis. For CDR you can type a target number (blank = the most frequent number in the file). For IPDR you can filter by MSISDN, IP or domain.\n\n3. RESULTS\nRun the analysis, then copy, share or save the report as a text file.\n\nCSV COLUMNS (names are matched flexibly)\nCDR / tower dump: A Party, B Party, Call Type, Date + Time, Duration, IMEI, IMSI, Cell ID, Latitude, Longitude, Address\nIPDR: MSISDN, Private IP, Public IP, Source Port, Destination IP, Destination Port, Domain/URL, Start Time, End Time, Upload, Download\n\nPRIVACY\nThe app has no internet permission. Files are read only when you select them, and data is cleared when you tap “Clear all data”.</string>
+    <string name="btn_ok">OK</string>
 </resources>
